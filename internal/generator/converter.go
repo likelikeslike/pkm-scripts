@@ -228,10 +228,10 @@ func imageToColoredArt(img image.Image) string {
 	lastColorSet := false
 	var lastR, lastG, lastB uint8
 
-	for y := 0; y < height; y++ {
+	for y := range height {
 		art.WriteString("\n")
 
-		for x := 0; x < width; x++ {
+		for x := range width {
 			r, g, b, a := img.At(x+bounds.Min.X, y+bounds.Min.Y).RGBA()
 
 			r8 := uint8(r >> 8)
@@ -252,7 +252,7 @@ func imageToColoredArt(img image.Image) string {
 				}
 			}
 
-			for i := 0; i < 2; i++ {
+			for range 2 {
 				art.WriteString(char)
 			}
 		}
