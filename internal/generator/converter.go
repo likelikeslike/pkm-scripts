@@ -26,10 +26,6 @@ func SpriteColorscriptPath(imagePath string) string {
 	return strings.TrimSuffix(imagePath, filepath.Ext(imagePath)) + ".txt"
 }
 
-func GenerateColorscripts(spritesFile, inputDir, outputDir string, withResize, includeShiny bool) error {
-	return GenerateColorscriptsWithMaxDim(spritesFile, inputDir, outputDir, withResize, includeShiny, defaultMaxDimension)
-}
-
 func GenerateColorscriptsWithMaxDim(spritesFile, inputDir, outputDir string, withResize, includeShiny bool, maxDimension int) error {
 	sprites, err := readSpritesFile(spritesFile)
 	if err != nil {

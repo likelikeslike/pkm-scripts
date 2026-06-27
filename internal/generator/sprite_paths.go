@@ -31,7 +31,7 @@ func SpriteImagePath(sprite Sprite) (string, error) {
 		filename += "-" + formText
 	}
 	filename += suffix + ".png"
-	return filepath.ToSlash(filepath.Join("data", gameText, filename)), nil
+	return filepath.ToSlash(filepath.Join(gameText, filename)), nil
 }
 
 func SpriteGameText(sprite Sprite) (string, error) {
